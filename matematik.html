@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Matematik işlemleri</title>
+</head>
+<body>
+
+    <input type="number" id="sayi1" placeholder="1. sayi">
+    <input type="number" id="sayi2" placeholder="2. sayi">
+    <br><br>
+
+    <input type="radio" name="islem" id="topla" value="topla">
+    <label for="topla">Toplama</label>
+
+    <input type="radio" name="islem" id="cikar" value="cikar">
+    <label for="cikar">Çıkarma</label>
+
+    <input type="radio" name="islem" id="carp" value="carp">
+    <label for="carp">Çarpma</label>
+
+    <input type="radio" name="islem" id="bol" value="bol">
+    <label for="bol">Bölme</label>
+
+    <br><br>
+    <button type="button" id="hesapla">Hesapla</button>
+
+    <p id="result"></p>
+
+    <script>
+        let sayi1 = document.querySelector("#sayi1")
+        let sayi2 = document.querySelector("#sayi2")
+        let result = document.querySelector("#result")
+        let hesapla = document.querySelector("#hesapla")
+
+        hesapla.addEventListener("click", kontrol)
+
+        function kontrol() {
+            let islem = document.querySelector('input[name="islem"]:checked')
+
+            if (!islem) {
+                result.innerHTML = "Lütfen bir işlem seçin"
+                return
+            }
+
+            if (islem.value == "topla") {
+                result.innerHTML = Number(sayi1.value) + Number(sayi2.value)
+            }
+            else if (islem.value == "cikar") {
+                result.innerHTML = Number(sayi1.value) - Number(sayi2.value)
+            }
+            else if (islem.value == "carp") {
+                result.innerHTML = Number(sayi1.value) * Number(sayi2.value)
+            }
+            else if (islem.value == "bol") {
+                if (Number(sayi2.value) == 0) {
+                    result.innerHTML = "0'a bölünemez!"
+                } else {
+                    result.innerHTML = Number(sayi1.value) / Number(sayi2.value)
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
